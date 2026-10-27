@@ -1,12 +1,16 @@
 <p align="center"><img src="https://api.visitorbadge.io/api/visitors?path=https%3A%2F%2Fgithub.com%2FMatos182&countColor=%2337d67a" alt="Matos182" /></p>
 
-```
-      ___
-     /   \
-    | ⚡ |    grid up · signal clean
-     \___/
-    ──┴──
-```
+<pre align="center">
+   (     )
+    (   )
+      ·
+   ┌─────┐
+●──┤  ⚡  ├──●
+   └──┬──┘
+  ╱   │   ╲
+ ╱────┴────╲
+grid up · signal clean
+</pre>
 
 <h1 align="center">⚡ Fábio Matos</h1>
 <p align="center"><em>Renewable Energy &amp; Power Systems Engineer · OT Security 🛡️ · Applied AI Systems 🤖</em></p>
