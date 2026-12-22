@@ -1,5 +1,5 @@
-// Builds assets/languages.svg and the repo table in README.md from public repos.
-// Each repo weighs the same, so one large fork cannot drown the rest.
+// Builds assets/languages.svg and the repo table in README.md from my own public repos (no forks).
+// Each repo weighs the same, so one large repo cannot drown the rest.
 const USER = "Matos182";
 const headers: Record<string, string> = { Accept: "application/vnd.github+json" };
 if (process.env.GITHUB_TOKEN) headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
@@ -18,7 +18,7 @@ const COLORS: Record<string, string> = {
 };
 
 const repos = (await get(`https://api.github.com/users/${USER}/repos?per_page=100&type=owner&sort=pushed`))
-  .filter((r: any) => !r.private && r.name !== USER);
+  .filter((r: any) => !r.private && !r.fork && r.name !== USER);
 
 const share: Record<string, number> = {};
 const top: Record<string, string> = {};
@@ -60,9 +60,8 @@ await Bun.write("assets/languages.svg", svg);
 
 const clip = (s: string) => (s.length > 72 ? s.slice(0, 71).trimEnd() + "…" : s);
 const rows = repos.map((r: any) =>
-  `| ${r.fork ? "🍴" : "📦"} [${r.name}](${r.html_url}) | ${clip(r.description ?? "").replace(/\|/g, "\\|")} | ${top[r.name]} |`
+  `| 📦 [${r.name}](${r.html_url}) | ${clip(r.description ?? "").replace(/\|/g, "\\|")} | ${top[r.name]} |`
 ).join("\n");
-const own = repos.filter((r: any) => !r.fork).length;
 const table = `<!-- REPOS:START -->
 <p align="center"><img src="assets/languages.svg" alt="Languages across my public repos" /></p>
 
